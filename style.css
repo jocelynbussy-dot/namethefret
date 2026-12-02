@@ -37,7 +37,7 @@ select:focus,button:focus-visible,input:focus-visible{outline:3px solid var(--fo
 .modes button.on small{color:var(--accent-ink);opacity:.85}
 .playline{display:flex;gap:12px;align-items:center;margin:4px 0 10px}
 .prompt{flex:1;display:flex;align-items:baseline;gap:12px;min-height:64px;padding:8px 14px;border-radius:12px;background:var(--bg);border:2px solid transparent;transition:background .15s}
-.prompt #qbig{font-size:40px;font-weight:800;line-height:1.1;min-width:1.2em}
+.prompt #qbig{flex:none;font-size:40px;font-weight:800;line-height:1.1;min-width:1.2em}
 .prompt #qsmall{font-size:16px;color:var(--soft)}
 .prompt.find #qbig{color:var(--accent)}
 .prompt.right{border-color:var(--good)}
@@ -177,6 +177,7 @@ footer{margin-top:40px;padding-bottom:30px;font-size:14px;color:var(--soft);bord
 /* beginner setup, one tap; the address keeps it (?setup=beginner) for a teacher's link */
 .beginline{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 10px}
 .beginline .hint{margin:0}
+.beginline .linkbtn{margin-left:4px}
 .begin{min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--edge);background:var(--bg);cursor:pointer;font-weight:700;font-size:15px}
 .begin.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .game.playing .beginline{display:none}
