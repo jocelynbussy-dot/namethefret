@@ -1,2 +1,0 @@
-# namethefret
-namethefret.com
