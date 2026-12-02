@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Guitar Fretboard Notes Trainer: Learn Every Note on the Neck, Free</title>
+<meta name="description" content="Free guitar fretboard trainer: a note appears, you tap the fret. Bass, ukulele, mandolin and banjo too, alternate tunings, a real left-handed neck, no account, no subscription.">
+<link rel="canonical" href="https://namethefret.com/">
+<link rel="stylesheet" href="style.css?v=7">
+</head>
+<body>
+<header>
+  <div class="band"><a class="brand" href="./">Name the Fret</a><span class="tag">Fretboard notes trainer</span></div>
+  <nav class="tabs" aria-label="Instruments"><a href="./" aria-current="page">Guitar</a><a href="bass-fretboard-trainer/">Bass</a><a href="ukulele-fretboard-trainer/">Ukulele</a><a href="mandolin-fretboard-trainer/">Mandolin</a><a href="banjo-fretboard-trainer/">Banjo</a></nav>
+</header>
+<main>
+<h1>Learn the notes on the guitar fretboard</h1>
+<p class="lead">A note appears, you tap a fret that plays it. Twenty notes per round, with your time and your progress kept on this device. Free, no account, no subscription, and a real left-handed neck.</p>
+<section class="game" id="trainer" data-instrument="guitar" aria-label="Fretboard trainer">
+  <div class="firstrow">
+    <div><label for="instrument">Instrument</label><select id="instrument"></select></div>
+    <div><label for="tuning">Tuning</label><select id="tuning"></select></div>
+    <div class="handbox"><span class="lab">You play</span><div class="seg" data-set="hand"><button type="button" data-v="right">Right-handed</button><button type="button" data-v="left">Left-handed</button></div></div>
+  </div>
+  <div class="modes" role="tablist" aria-label="Game">
+    <button type="button" role="tab" data-mode="find">Find the note<small>tap the fret</small></button>
+    <button type="button" role="tab" data-mode="name">Name the note<small>read the fret</small></button>
+    <button type="button" role="tab" data-mode="explore">Explore<small>see every note</small></button>
+  </div>
+  <div class="playline">
+    <div class="prompt" id="prompt" aria-live="polite"><span id="qbig"></span><span id="qsmall"></span></div>
+    <button type="button" class="start" id="start">Start</button>
+  </div>
+  <div class="beginline"><button type="button" class="begin" id="beginner" aria-pressed="false">Beginner setup</button><span class="hint" id="beginhint"></span></div>
+  <div class="score" id="score"></div>
+  <p class="summary" id="summary" hidden></p>
+  <div class="neckwrap" id="neckwrap"><div class="strnames" id="strnames" aria-hidden="true"></div><div class="neck" id="neck"></div><div class="fretnums" id="fretnums" aria-hidden="true"></div></div>
+  <div class="pad" id="pad" hidden></div>
+  <details class="more">
+    <summary>More settings: strings, frets, note names, sound</summary>
+    <div class="sets">
+      <div><span class="lab">Strings to practise</span><div class="chips" id="strings"></div><p class="hint">Tap a string to leave it out or bring it back.</p></div>
+      <div><span class="lab">Frets</span><div class="frets"><select id="from" aria-label="From fret"></select><span>to</span><select id="to" aria-label="To fret"></select></div><p class="hint">New to this? Start with frets 0 to 5, then widen.</p></div>
+      <div><span class="lab">Note names</span><div class="seg" data-set="naming"><button type="button" data-v="sharps">Sharps (C&#9839;)</button><button type="button" data-v="flats">Flats (D&#9837;)</button><button type="button" data-v="both">Both</button></div>
+        <label class="check"><input type="checkbox" id="naturals"> Natural notes only, no sharps or flats</label></div>
+      <div><label class="check"><input type="checkbox" id="sound"> Play the note (sound)</label><label class="check"><input type="checkbox" id="shownotes"> Show all note names on the neck</label></div>
+      <div id="viewrow"><span class="lab">String on top</span><div class="seg" data-set="view"><button type="button" data-v="tab">Thinnest, like tab</button><button type="button" data-v="player">Thickest, as you look down</button></div></div>
+      <div><span class="lab">Neck</span><div class="seg" data-set="neck"><button type="button" data-v="auto">Auto</button><button type="button" data-v="across">Across</button><button type="button" data-v="upright">Upright</button></div><p class="hint">Upright fits a phone held tall.</p></div>
+    </div>
+  </details>
+  <div class="progress">
+    <h3>Your progress</h3>
+    <div id="progress"></div>
+    <label class="check"><input type="checkbox" id="heat"> Color the neck by how well you know each fret</label>
+    <p class="legend"><span><i style="background:var(--h1)"></i>often missed</span><span><i style="background:var(--h2)"></i>slow or unsure</span><span><i style="background:var(--h3)"></i>known</span><span><i style="background:var(--wood)"></i>not tried yet</span></p>
+    <p class="hint">Kept in this browser, on this device only. No account, nothing is sent anywhere. <button type="button" class="linkbtn" id="reset">Erase progress for this tuning</button></p>
+  </div>
+</section>
+
+<!-- Ad slot: one banner, set by hand when AdSense is added (decision of 02.12.2026). Outside the game card, never a pop-up. -->
+<aside class="ad-slot" id="ad-1" aria-label="Advertisement" hidden></aside>
+<div class="prose">
+<h2>How to learn the fretboard, step by step</h2>
+<ol>
+<li><b>Natural notes on the two thickest strings first.</b> Press "Beginner setup" under the three game buttons: strings 6 and 5 (string 6 is the thickest, nearest your face), frets 0 to 5, natural notes only. These two strings carry the root of most barre chords (one finger pressing all the strings at the same fret).</li>
+<li><b>Then frets 0 to 12.</b> After fret 12 everything repeats one octave higher, so 0 to 12 is the whole map.</li>
+<li><b>Add the sharps and flats.</b> One fret is one half step: F to F♯ is one fret. There is no note between E and F, nor between B and C.</li>
+<li><b>Add one string at a time</b>, until all six are on.</li>
+<li><b>Go for speed.</b> Under two seconds a note means you know it without counting up from the nut (the bar at the top of the neck, before fret 1).</li>
+</ol>
+<p>Five minutes a day does more than one long session a week. The trainer asks more often for the frets you miss or answer slowly.</p>
+<h2>Shortcuts that help</h2>
+<p><b>Octave shape.</b> In standard tuning, the same note sits two strings higher and two frets further: G at fret 3 on string 6 is G again at fret 5 on string 4. From string 4 or 3, count three frets instead of two, because the B string is tuned one fret lower than the others.</p>
+<p><b>Open strings.</b> From the thickest to the thinnest: E, A, D, G, B, E. A phrase many teachers use: "Eddie Ate Dynamite, Good Bye Eddie".</p>
+<p><b>Fret 12</b> has the same notes as the open strings, one octave up. That is why it has the double dot.</p>
+<h2>Notes on the neck: Guitar, standard tuning</h2>
+<p>Frets 0 to 12, string 1 is the thinnest. Sharps are shown; C♯ is the same note as D♭, and so on. Every other tuning is in the trainer above: pick it, then "Explore" shows all its notes.</p>
+<div class="tablewrap"><table class="chart"><tr><th>String</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr><tr><td>1</td><td>E</td><td>F</td><td>F♯</td><td>G</td><td>G♯</td><td>A</td><td>A♯</td><td>B</td><td>C</td><td>C♯</td><td>D</td><td>D♯</td><td>E</td></tr><tr><td>2</td><td>B</td><td>C</td><td>C♯</td><td>D</td><td>D♯</td><td>E</td><td>F</td><td>F♯</td><td>G</td><td>G♯</td><td>A</td><td>A♯</td><td>B</td></tr><tr><td>3</td><td>G</td><td>G♯</td><td>A</td><td>A♯</td><td>B</td><td>C</td><td>C♯</td><td>D</td><td>D♯</td><td>E</td><td>F</td><td>F♯</td><td>G</td></tr><tr><td>4</td><td>D</td><td>D♯</td><td>E</td><td>F</td><td>F♯</td><td>G</td><td>G♯</td><td>A</td><td>A♯</td><td>B</td><td>C</td><td>C♯</td><td>D</td></tr><tr><td>5</td><td>A</td><td>A♯</td><td>B</td><td>C</td><td>C♯</td><td>D</td><td>D♯</td><td>E</td><td>F</td><td>F♯</td><td>G</td><td>G♯</td><td>A</td></tr><tr><td>6</td><td>E</td><td>F</td><td>F♯</td><td>G</td><td>G♯</td><td>A</td><td>A♯</td><td>B</td><td>C</td><td>C♯</td><td>D</td><td>D♯</td><td>E</td></tr></table></div>
+<h2>Questions</h2>
+<h3>Is it free?</h3>
+<p>Yes. No account, no subscription, nothing to buy. To pay for itself the site may show one ad banner below the trainer, never inside the game and never as a pop-up.</p>
+<h3>Does it work on a phone?</h3>
+<p>Yes, in the browser, nothing to install. Hold the phone upright and the neck stands up, with frets big enough for a thumb. Turn it sideways to see the neck across.</p>
+<h3>Is there a real left-handed mode?</h3>
+<p>Yes. Pick "Left-handed" and the whole neck flips: the headstock moves to the right, as you see your own instrument, and the frets run the other way. You still choose which string sits on top, in "More settings".</p>
+<h3>Where is my progress kept?</h3>
+<p>In this browser, on this device only. Nothing is sent anywhere. Clearing your browser data erases it, and another phone or computer starts from zero.</p>
+<h3>Why one string at a time?</h3>
+<p>That is how you play: you know which string you are on and need the fret. In "Find the note", any fret on that string with the right note counts.</p>
+<h3>I teach. Can my students start with the same setup?</h3>
+<p>Yes. Press "Beginner setup", then "Copy the link" and send it: the page opens on their phone with the two lowest strings, frets 0 to 5 and natural notes only. Their progress stays on their own device.</p>
+<h3>Which tunings are there?</h3><p>Standard, drop D, half step down, D standard, drop C, DADGAD, open G, open D, open E, open C, 7-string, and baritone guitar in B and in A. Bass, ukulele, mandolin and banjo have their own pages.</p>
+<h2>Other instruments</h2>
+<div class="cards"><a href="bass-fretboard-trainer/"><b>Bass</b>Bass fretboard</a><a href="ukulele-fretboard-trainer/"><b>Ukulele</b>Ukulele fretboard</a><a href="mandolin-fretboard-trainer/"><b>Mandolin</b>Mandolin fretboard</a><a href="banjo-fretboard-trainer/"><b>Banjo</b>Banjo fretboard</a></div>
+</div>
+</main>
+<footer>Name the Fret: a free fretboard trainer. Nothing to install, no account. Your progress stays on your device.</footer>
+<script src="notes.js?v=7"></script>
+<script src="trainer.js?v=7"></script>
+</body>
+</html>
