@@ -7,7 +7,7 @@
 <title>Ukulele Fretboard Notes Trainer: Soprano, Concert, Tenor and Baritone, Free</title>
 <meta name="description" content="Free ukulele fretboard trainer: learn the notes on the neck in high G, low G, D tuning and baritone (D G B E). Left-handed neck, no account, no subscription.">
 <link rel="canonical" href="https://namethefret.com/ukulele-fretboard-trainer/">
-<link rel="stylesheet" href="../style.css?v=8">
+<link rel="stylesheet" href="../style.css?v=9">
 <!-- appli -->
 <meta name="theme-color" content="#1e2433">
 <link rel="manifest" href="../manifest.webmanifest">
@@ -25,30 +25,47 @@
 <main>
 <h1>Learn the notes on the ukulele fretboard</h1>
 <p class="lead">A note appears, you tap a fret that plays it. For soprano, concert and tenor ukuleles in high G or low G, D tuning, and baritone ukulele. Free, no account, progress kept on this device.</p>
-<section class="game" id="trainer" data-instrument="ukulele" aria-label="Fretboard trainer">
-  <div class="firstrow">
-    <div><label for="instrument">Instrument</label><select id="instrument"></select></div>
-    <div><label for="tuning">Tuning</label><select id="tuning"></select></div>
-    <div class="handbox"><span class="lab">You play</span><div class="seg" data-set="hand"><button type="button" data-v="right">Right-handed</button><button type="button" data-v="left">Left-handed</button></div></div>
-  </div>
-  <div class="modes" role="tablist" aria-label="Game">
-    <button type="button" role="tab" data-mode="find">Find the note<small>tap the fret</small></button>
-    <button type="button" role="tab" data-mode="name">Name the note<small>read the fret</small></button>
-    <button type="button" role="tab" data-mode="explore">Explore<small>see every note</small></button>
+<section class="game" id="trainer" data-instrument="ukulele" data-root="../" aria-label="Fretboard trainer">
+  <div class="door" id="door">
+    <div class="pick" id="pick">
+      <p class="picklab" id="picklab">What do you play?</p>
+      <div class="picks" id="picks" aria-label="Your instrument"></div>
+      <button type="button" class="linkbtn" id="moreopts" aria-expanded="false">Other tuning or left-handed</button>
+      <div class="firstrow" id="firstrow" hidden>
+        <div><label for="tuning">Tuning</label><select id="tuning"></select></div>
+        <div class="handbox"><span class="lab">You play</span><div class="seg" data-set="hand"><button type="button" data-v="right">Right-handed</button><button type="button" data-v="left">Left-handed</button></div></div>
+      </div>
+    </div>
+    <p class="chosen" id="chosen" hidden></p>
+    <div class="summary" id="summary" hidden></div>
+    <button type="button" class="practice" id="practice">Practice<small id="practicesub">2 minutes, starts easy</small></button>
+    <p class="today" id="today"></p>
   </div>
   <div class="playline">
     <div class="prompt" id="prompt" aria-live="polite"><span id="qbig"></span><span id="qsmall"></span></div>
-    <button type="button" class="start" id="start">Start</button>
+    <button type="button" class="start stop" id="start">Stop</button>
   </div>
-  <div class="beginline"><button type="button" class="begin" id="beginner" aria-pressed="false">Beginner setup</button><span class="hint" id="beginhint"></span></div>
+  <div class="timebar" id="timebar" aria-hidden="true"><i id="timefill"></i></div>
   <div class="score" id="score"></div>
-  <p class="summary" id="summary" hidden></p>
   <div class="neckwrap" id="neckwrap"><div class="strnames" id="strnames" aria-hidden="true"></div><div class="neck" id="neck"></div><div class="fretnums" id="fretnums" aria-hidden="true"></div></div>
   <div class="pad" id="pad" hidden></div>
-  <details class="more">
-    <summary>More settings: strings, frets, note names, sound</summary>
+  <div class="progress">
+    <h3>Your progress</h3>
+    <div id="progress"></div>
+    <p class="hint">Kept in this browser, on this device only. No account, nothing is sent anywhere. <button type="button" class="linkbtn" id="reset">Erase progress for this tuning</button></p>
+  </div>
+  <details class="more free" id="free">
+    <summary>Free practice: pick the game, strings and frets</summary>
+    <div class="modes" role="tablist" aria-label="Game">
+      <button type="button" role="tab" data-mode="find">Find the note<small>tap the fret</small></button>
+      <button type="button" role="tab" data-mode="name">Name the note<small>read the fret</small></button>
+      <button type="button" role="tab" data-mode="explore">Explore<small>see every note</small></button>
+    </div>
+    <p class="hint" id="freehint"></p>
+    <button type="button" class="start freestart" id="freestart">Start</button>
+    <div class="beginline"><button type="button" class="begin" id="beginner" aria-pressed="false">Beginner setup</button><span class="hint" id="beginhint"></span></div>
     <div class="sets">
-      <div><span class="lab">Strings to practise</span><div class="chips" id="strings"></div><p class="hint">Tap a string to leave it out or bring it back.</p></div>
+      <div><span class="lab">Strings to practice</span><div class="chips" id="strings"></div><p class="hint">Tap a string to leave it out or bring it back.</p></div>
       <div><span class="lab">Frets</span><div class="frets"><select id="from" aria-label="From fret"></select><span>to</span><select id="to" aria-label="To fret"></select></div><p class="hint">New to this? Start with frets 0 to 5, then widen.</p></div>
       <div><span class="lab">Note names</span><div class="seg" data-set="naming"><button type="button" data-v="sharps">Sharps (C&#9839;)</button><button type="button" data-v="flats">Flats (D&#9837;)</button><button type="button" data-v="both">Both</button></div>
         <label class="check"><input type="checkbox" id="naturals"> Natural notes only, no sharps or flats</label></div>
@@ -56,14 +73,8 @@
       <div id="viewrow"><span class="lab">String on top</span><div class="seg" data-set="view"><button type="button" data-v="tab">Thinnest, like tab</button><button type="button" data-v="player">Thickest, as you look down</button></div></div>
       <div><span class="lab">Neck</span><div class="seg" data-set="neck"><button type="button" data-v="auto">Auto</button><button type="button" data-v="across">Across</button><button type="button" data-v="upright">Upright</button></div><p class="hint">Upright fits a phone held tall.</p></div>
     </div>
+    <p class="hint">Sound, note names and neck settings apply to Practice too.</p>
   </details>
-  <div class="progress">
-    <h3>Your progress</h3>
-    <div id="progress"></div>
-    <label class="check"><input type="checkbox" id="heat"> Color the neck by how well you know each fret</label>
-    <p class="legend"><span><i style="background:var(--h1)"></i>often missed</span><span><i style="background:var(--h2)"></i>slow or unsure</span><span><i style="background:var(--h3)"></i>known</span><span><i style="background:var(--wood)"></i>not tried yet</span></p>
-    <p class="hint">Kept in this browser, on this device only. No account, nothing is sent anywhere. <button type="button" class="linkbtn" id="reset">Erase progress for this tuning</button></p>
-  </div>
 </section>
 
 <!-- Ad slot: one banner, set by hand when AdSense is added (decision of 02.12.2026). Outside the game card, never a pop-up. -->
@@ -71,7 +82,7 @@
 <div class="prose">
 <h2>How to learn the ukulele neck</h2>
 <ol>
-<li><b>C and E strings first</b>, the two lowest, natural notes only, frets 0 to 5. "Beginner setup" under the game buttons sets exactly this.</li>
+<li><b>C and E strings first</b>, the two lowest-sounding, natural notes only, frets 0 to 5. Practice starts there by itself.</li>
 <li><b>Then the A and G strings</b>, then frets up to 12 (a soprano usually stops at 12 to 15).</li>
 <li><b>Add sharps and flats</b> once the natural notes come quickly.</li>
 </ol>
@@ -86,25 +97,27 @@
 <div class="tablewrap"><table class="chart"><tr><th>String</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr><tr><td>1</td><td>A</td><td>A♯</td><td>B</td><td>C</td><td>C♯</td><td>D</td><td>D♯</td><td>E</td><td>F</td><td>F♯</td><td>G</td><td>G♯</td><td>A</td></tr><tr><td>2</td><td>E</td><td>F</td><td>F♯</td><td>G</td><td>G♯</td><td>A</td><td>A♯</td><td>B</td><td>C</td><td>C♯</td><td>D</td><td>D♯</td><td>E</td></tr><tr><td>3</td><td>C</td><td>C♯</td><td>D</td><td>D♯</td><td>E</td><td>F</td><td>F♯</td><td>G</td><td>G♯</td><td>A</td><td>A♯</td><td>B</td><td>C</td></tr><tr><td>4</td><td>G</td><td>G♯</td><td>A</td><td>A♯</td><td>B</td><td>C</td><td>C♯</td><td>D</td><td>D♯</td><td>E</td><td>F</td><td>F♯</td><td>G</td></tr></table></div>
 <h2>Questions</h2>
 <h3>Is it free?</h3>
-<p>Yes. No account, no subscription, nothing to buy. To pay for itself the site may show one ad banner below the trainer, never inside the game and never as a pop-up.</p>
+<p>Yes. No account, no subscription, nothing to buy. To pay for itself the site may one day show one ad banner below the trainer, never inside the game and never as a pop-up. If it does, this page will say what the ad provider collects. Your progress and your answers never leave your device.</p>
 <h3>Does it work on a phone?</h3>
 <p>Yes, in the browser, nothing to install. Hold the phone upright and the neck stands up, with frets big enough for a thumb. Turn it sideways to see the neck across.</p>
 <h3>Is there a real left-handed mode?</h3>
-<p>Yes. Pick "Left-handed" and the whole neck flips: the headstock moves to the right, as you see your own instrument, and the frets run the other way. You still choose which string sits on top, in "More settings".</p>
+<p>Yes. Tap "Other tuning or left-handed" under the instrument choice, then "Left-handed". The whole neck flips: the headstock moves to the right, as you see your own instrument, and the frets run the other way. You still choose which string sits on top, in "Free practice".</p>
 <h3>Where is my progress kept?</h3>
 <p>In this browser, on this device only. Nothing is sent anywhere. Clearing your browser data erases it, and another phone or computer starts from zero.</p>
 <h3>Why one string at a time?</h3>
 <p>That is how you play: you know which string you are on and need the fret. In "Find the note", any fret on that string with the right note counts.</p>
 <h3>I teach. Can my students start with the same setup?</h3>
-<p>Yes. Press "Beginner setup", then "Copy the link" and send it: the page opens on their phone with the two lowest strings, frets 0 to 5 and natural notes only. Their progress stays on their own device.</p>
+<p>Yes. Send them the page: Practice starts every new player on the two lowest-sounding strings, frets 0 to 5, natural notes only, and moves up as they learn. For a fixed setup, open "Free practice", press "Beginner setup", then "Copy the link". Their progress stays on their own device.</p>
+<h3>What does Practice do?</h3>
+<p>One tap starts about two minutes of questions, with nothing to set. It begins with two strings and frets 0 to 5. When you know most of those frets (right twice, quickly), the next level opens: frets up to 12, then one more string at a time, then sharps and flats. The frets you miss come back more often. Your days in a row and a map of what you know show under "Your progress".</p>
 <h3>Which ukulele tunings are there?</h3><p>Standard high G (G C E A) for soprano, concert and tenor, low G, D tuning (A D F♯ B), and baritone (D G B E).</p>
 <h2>Other instruments</h2>
 <div class="cards"><a href="../"><b>Guitar</b>Guitar fretboard</a><a href="../bass-fretboard-trainer/"><b>Bass</b>Bass fretboard</a><a href="../mandolin-fretboard-trainer/"><b>Mandolin</b>Mandolin fretboard</a><a href="../banjo-fretboard-trainer/"><b>Banjo</b>Banjo fretboard</a></div>
 </div>
 </main>
 <footer>Name the Fret: a free fretboard trainer. Nothing to install, no account. Your progress stays on your device.</footer>
-<script src="../notes.js?v=8"></script>
-<script src="../trainer.js?v=8"></script>
+<script src="../notes.js?v=9"></script>
+<script src="../trainer.js?v=9"></script>
 <!-- appli-bouton -->
 <script src="../ecran-accueil.js?v=fe6d9dea" defer></script>
 <!-- /appli-bouton -->
