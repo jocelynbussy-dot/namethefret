@@ -43,9 +43,9 @@ select:focus,button:focus-visible,input:focus-visible{outline:3px solid var(--fo
 .prompt.right{border-color:var(--good)}
 .prompt.wrong{border-color:var(--bad)}
 .prompt.wrong #qsmall{color:var(--ink)}
-@media (max-width:520px){.prompt{flex-direction:column;gap:0;align-items:flex-start;min-height:72px}.prompt #qbig{font-size:34px}}
+@media (max-width:520px){.prompt{flex-direction:column;gap:0;align-items:flex-start;min-height:118px}.prompt #qbig{font-size:34px}}
 .start{flex:none;min-width:116px;min-height:56px;padding:0 20px;border:0;border-radius:12px;background:var(--good);color:#fff;font-weight:800;font-size:19px;cursor:pointer}
-.start.stop{background:#4b5465}
+.start.stop{background:transparent;color:var(--ink);border:1.5px solid var(--edge);min-width:92px;font-size:17px;font-weight:700}
 .score{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;color:var(--soft);min-height:24px;margin:0 0 8px}
 .score b{color:var(--ink)}
 .summary{margin:0 0 10px;padding:10px 14px;border-radius:10px;background:rgba(23,128,63,.12);border:1.5px solid var(--good);font-weight:600}
@@ -150,8 +150,9 @@ footer{margin-top:40px;padding-bottom:30px;font-size:14px;color:var(--soft);bord
 .chart td:first-child,.chart th:first-child{text-align:left;font-weight:700}
 .prose h3{font-size:18px;margin:20px 0 4px}
 .prose li{margin:4px 0}
-/* while a round runs: only the prompt, the neck and the answer pad */
-.game.playing .firstrow,.game.playing .modes,.game.playing .more,.game.playing .progress{display:none}
+/* while a round runs: only the prompt, the neck and the answer pad; idle: the door, the progress, free practice */
+.game.playing .door,.game.playing .more,.game.playing .progress{display:none}
+.game:not(.playing) .playline,.game:not(.playing) .timebar,.game:not(.playing) .score,.game:not(.playing) .neckwrap,.game:not(.playing) .pad{display:none}
 .game.playing .pad{position:sticky;bottom:0;background:var(--card);padding:8px 0;margin-bottom:0;z-index:2}
 @media (max-width:620px){.score{font-size:14px;gap:2px 12px}.modes button small{display:none}.modes button{min-height:46px;font-size:15px}.playline{margin-top:0}}
 @media (max-width:440px){.tabs{gap:4px}.tabs a{flex:1 1 0;min-width:0;padding:9px 2px;font-size:14px}}
@@ -180,14 +181,69 @@ footer{margin-top:40px;padding-bottom:30px;font-size:14px;color:var(--soft);bord
 .beginline .linkbtn{margin-left:4px}
 .begin{min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--edge);background:var(--bg);cursor:pointer;font-weight:700;font-size:15px}
 .begin.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.game.playing .beginline{display:none}
 /* phone: Start right under the three modes, full width, so it shows without scrolling */
 @media (max-width:620px){
   h1{font-size:25px;margin-top:12px}
   .lead{font-size:15px;line-height:1.45;margin-bottom:8px}
   .game{margin-top:10px}
   .modes{margin:10px 0 8px}
-  .game:not(.playing) .playline{flex-direction:column-reverse;align-items:stretch;gap:8px}
-  .game:not(.playing) .start{width:100%;min-height:52px}
 }
 .neck .str.target{background:var(--ask);box-shadow:0 0 0 2px rgba(242,176,30,.35)}
+
+/* the door (03.12.2026): your instrument once, then one big Practice button */
+.pick{margin:0 0 12px}
+.pick[hidden],.chosen[hidden],.today[hidden],.firstrow[hidden]{display:none}
+.picklab{margin:0 0 6px;font-weight:700;font-size:17px}
+.picks{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.pickbtn{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:92px;padding:6px 2px 6px;border-radius:12px;border:1.5px solid var(--edge);background:var(--bg);cursor:pointer;font-weight:700;font-size:14px}
+.pickbtn .art{width:34px;height:70px}
+@media (min-width:621px){.pickbtn .art{width:40px;height:84px}}
+@media (max-width:400px){.pickbtn{font-size:13px}}
+@media (prefers-color-scheme:dark){.pickbtn .art,.chosen .mini{filter:drop-shadow(0 0 .6px #efe6d0)}}
+.pickbtn.on{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent);background:var(--card)}
+.pick .linkbtn{font-size:14px}
+.pick .firstrow{grid-template-columns:1.6fr auto;margin-top:4px}
+@media (max-width:620px){.pick .firstrow{grid-template-columns:1fr}}
+.chosen{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:16px;color:var(--soft)}
+.chosen b{color:var(--ink);margin-right:4px}
+.chosen .mini{width:20px;height:42px;flex:none}
+.chosen .linkbtn{margin-left:auto;padding:10px 4px}
+.practice{display:block;width:100%;min-height:72px;padding:10px 16px;border:0;border-radius:14px;background:var(--good);color:#fff;font-weight:800;font-size:24px;line-height:1.15;cursor:pointer;box-shadow:0 3px 0 #0f5c2d}
+.practice small{display:block;font-weight:600;font-size:15px;opacity:.92}
+.practice:active{transform:translateY(2px);box-shadow:0 1px 0 #0f5c2d}
+.today{margin:10px 0 0;font-size:16px;color:var(--soft)}
+.today b{color:var(--ink)}
+.summary{margin:0 0 12px;padding:12px 14px;border-radius:12px;background:rgba(23,128,63,.12);border:1.5px solid var(--good);font-weight:400}
+.summary .sline{display:block;margin-top:4px}
+.summary .up{font-weight:700;color:var(--good)}
+@media (prefers-color-scheme:dark){.summary .up{color:#5fd08a}}
+.timebar{height:6px;border-radius:3px;background:var(--line);margin:-4px 0 10px;overflow:hidden}
+.timebar i{display:block;height:100%;width:0;background:var(--accent)}
+.game:not(.practising) .timebar{display:none}
+.free .modes{margin-top:8px}
+.freestart{width:100%;margin:6px 0 12px}
+.free .hint{margin:0}
+/* progress: days in a row, level, map of the neck */
+.days{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin:4px 0 8px}
+.dnum{font-size:15px;color:var(--soft)}
+.dnum b{font-size:26px;color:var(--ink);margin-right:5px}
+.dots{display:flex;gap:4px}
+.dots i{width:14px;height:14px;border-radius:50%;border:1.5px solid #808898;display:block}
+.dots i.on{background:var(--good);border-color:var(--good)}
+.dots i.now{outline:2px solid var(--accent);outline-offset:1px}
+.lvl{margin:6px 0 4px;font-size:16px}
+.lbar{display:flex;gap:4px;margin:0 0 10px}
+.lbar i{flex:1;height:8px;border-radius:4px;background:var(--edge)}
+.lbar i.done{background:var(--good)}
+.lbar i.now{background:var(--ask)}
+.map{display:block;width:100%;max-width:460px;height:auto;margin:4px 0 0}
+.map .sn{font-size:15px;font-weight:700;fill:var(--ink);text-anchor:end}
+.map .mn{font-size:15px;fill:var(--soft);text-anchor:middle}
+.map .mk{fill:var(--ink);font-weight:700}
+.g-known{fill:#1d9a52;background:#1d9a52}
+.g-shaky{fill:#f2b01e;background:#f2b01e}
+.g-weak{fill:#e35d52;background:#e35d52}
+.g-new{fill:rgba(255,255,255,.08);stroke:#808898;stroke-width:1.2;background:var(--wood)}
+.legend i.g-known,.legend i.g-shaky,.legend i.g-weak,.legend i.g-new{border-radius:50%}
+.legend i.g-new{box-shadow:inset 0 0 0 1.5px #808898}
+.legend i.g-weak{background:linear-gradient(45deg,transparent 40%,#fff 40% 60%,transparent 60%),linear-gradient(-45deg,transparent 40%,#fff 40% 60%,transparent 60%),#e35d52}
